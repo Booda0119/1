@@ -27,25 +27,25 @@ async function loadScript(script_js) {
 
 async function doJailBreak() {
     // رسالة البداية لجميع الإصدارات
-    window.log("جاري بدء عملية التهكير، يرجى الانتظار...", "yellow");
+    window.log("جاري بدء عملية التهكير... يرجى الانتظار", "yellow");
     
     var jb_step_status;
     if (config_target === 0x505) { // 5.05
         window.log("Starting 5.05 Exploit...");
-        window.log("تم توجيهك لتهكير 5.05...", "green");
+        window.log("تم توجيهك لتهكير 5.05", "green");
         // 5.05 exploit is implemented inside index.html to maintain strict ES5 compatibility
         // and avoid ES6 parsing issues on legacy WebKit
         window.log("\nYou should not be here!!!", "red");
     } else if ((config_target >= 0x670) && (config_target < 0x700)) { // 6.70 to 6.72
         if (window.entrypoint672_result < 1) {
             window.log("An error occured during Bad Hoist Entrypoint\nPlease refresh page and try again...", "red");
-            window.log("حدث خطأ، يرجى تحديث الصفحة والمحاولة مرة أخرى", "red");
+            window.log("فشل تفعيل جولد هين! أعد تشغيل البلايستيشن وحاول مرة أخرى", "red");
             return;
         } else window.log("Bad Hoist Entrypoint succeeded");
         
         if (window.exploitsetup672_result < 1) {
             window.log("An error occured during Exploit Setup\nPlease refresh page and try again...", "red");
-            window.log("فشل إعداد الثغرة، يرجى تحديث الصفحة والمحاولة مرة أخرى", "red");
+            window.log("فشل تفعيل جولد هين! أعد تشغيل البلايستيشن وحاول مرة أخرى", "red");
             return;
         } else window.log("Exploit Setup complete\n");
         
@@ -58,14 +58,14 @@ async function doJailBreak() {
             // Inject HEN payload
             getPayload672("payload.bin");
             window.log("Homebrew Enabler loaded", "green");
-            window.log("تم تفعيل التهكير بنجاح! استمتع", "green");
+            window.log("تم تفعيل الجولد هين بنجاح... يمكنك الآن إغلاق المتصفح", "green");
             window.log("\nBad Hoist by Fire30, 6.7x Kernel Exploit by Sleirsgoevy");
         } else if (result === 179) {
             window.log("\nAlready jailbroken, no need to re-jailbrake", "green");
-            window.log("الجهاز مهكر بالفعل، لا حاجة لإعادة التهكير", "green");
+            window.log("الجهاز مهكر بالفعل! لا حاجة لإعادة التهكير", "green");
         } else {
             window.log("\nAn error occured during Kernel Exploit\nPlease restart console and try again...", "red");
-            window.log("حدث خطأ في النظام، يرجى إعادة تشغيل الجهاز والمحاولة مرة أخرى", "red");
+            window.log("فشل تفعيل جولد هين! أعد تشغيل البلايستيشن وحاول مرة أخرى", "red");
         }
     } else if ((config_target >= 0x700) && (config_target < 0x1000)) { // 7.00 to 9.60
         await loadScript('psfree_lapse_shared.js');
@@ -73,7 +73,7 @@ async function doJailBreak() {
         Init_PSFreeGlobals();
         jb_step_status = await doPSFreeExploit();
         if (jb_step_status !== 1) {
-            window.log("فشل التهكير، يرجى المحاولة مرة أخرى", "red");
+            window.log("فشل تفعيل جولد هين! أعد تشغيل البلايستيشن وحاول مرة أخرى", "red");
             return;
         }
         window.log("Starting Lapse Kernel Exploit...");
@@ -90,7 +90,7 @@ async function doJailBreak() {
         await sleep(500) // Wait 500ms
         window.log("Homebrew Enabler loaded", "green");
         window.log("\nGOLD HEN LOADED", "green");
-        window.log("تم تفعيل الجولد هين بنجاح! استمتع", "green");
+        window.log("تم تفعيل الجولد هين بنجاح... يمكنك الآن إغلاق المتصفح", "green");
     } else {
         window.log("Kernel Exploit not implemented!", "red");
         window.log("إصدار الجهاز غير مدعوم!", "red");
