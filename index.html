@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" manifest="ps4jb.cache">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+  <title>AJZA ALHASB JAILBREAK 0558028009</title>
+  <style>
+    /* 1. الخلفية وضبط الشاشة */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #252526 url('image.webp') no-repeat center center;
+      background-size: 100% 100%;
+      overflow: hidden;
+      color: #ffffff;
+      font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+    }
+
+    /* 2. الهيدر والشعار العلوي */
+    #brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px 15px;
+    }
+    #brand img {
+      width: 160px;
+      height: 48px;
+      object-fit: contain;
+    }
+    #brand b {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* 3. منطقة المنتصف */
+    .shell {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 260px);
+      max-height: calc(100vh - 260px);
+      box-sizing: border-box;
+      padding-bottom: 40px;
+      overflow: hidden;
+    }
+    .panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+    .pick {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    /* 4. تصميم الدائرة المتقطعة */
+    .count {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 3px dashed #3bd8ff;
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 0 15px rgba(0, 191, 255, 0.1), 0 0 10px #00bfff;
+      z-index: 2;
+      outline: none;
+    }
+    .count:hover, .count:focus-within {
+      box-shadow: inset 0 0 20px rgba(0, 216, 255, 0.2), 0 0 14px #00d8ff;
+      border-color: #00d8ff;
+    }
+
+    /* 5. الزر داخل الدائرة */
+    #jailbreakBtn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 35px;
+      font-weight: bold;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      outline: none;
+      margin: 0;
+      padding: 0;
+    }
+    #jailbreakBtn:disabled {
+      color: #7c8798;
+      cursor: default;
+    }
+
+    .lede {
+      margin: 15px 0 5px 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: #f6f6fa;
+      text-align: center;
+    }
+
+    .opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fffffd;
+      text-align: center;
+    }
+
+    /* 6. صندوق السجل (Console) يظهر فقط بعد الضغط */
+    #console {
+      display: none;
+      width: 90%;
+      max-width: 650px;
+      height: 230px;
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      background-color: rgba(15, 23, 42, 0.85);
+      color: #cccccc;
+      border: 1px solid #3bd8ff;
+      box-shadow: 0 0 18px rgba(0, 191, 255, 0.2);
+      padding: 16px;
+      border-radius: 14px;
+      margin: 0 auto;
+      text-align: left;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* 7. صندوق التواصل السفلي */
+    .contact-box {
+      position: fixed;
+      bottom: 45px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .store-ar {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+    .contact-number {
+      font-size: 20px;
+      font-weight: 800;
+      color: #7fd0a0;
+      letter-spacing: 0.5px;
+      padding: 4px 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="brand">
+    <img src="data:img/png;base64, iVBORw0KGgoAAAANSUhEUgAAAJoAAAAiCAYAAACnZsAPAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA7xJREFUeNrsnO2R2jAQhkWGApwOfB04FWAqOKeCgwpyrgCogLsKzqkgpAL7KsAdxFQQd0DkmdXMoshgy1ojYN+Z/XE/MLL87Kd8TI7Ho2CxqPWFt4B1K6DFYCwWOWi5tCYH76VtGTwWdeqMpL0CeH+l/ZK2kBbwVjNoVGrgSqR9IOg40jFo5Eog0uUQ+VgMmjPV0ipDTbeHlMpi0JxoKe2bATYBKTXhR/AYmo4Q0RorWiJY06HuiL6buh4s4d5cKQSz2eOSeA8L30FTOpzZ3IQItnyE+8qkpQOBi8SwkVADwZwAsC2qpTfS1rfSDLRpRhhNqbUAoG3HNyF83pduPICSRm/YBj8jH0Cj6kC/SpsQWGpYv21js9IgrSE69VmPq2jWzD//UDVpfNbZX2+QMrGeLa+lN0MbF/WQhaPnkCoV9BWD5ocODlOV3mCMmSYbuPZa0f8k7eetdZ0sP7XQIliTspeEEwAvIlp1gw/q5QqNh6sRSg4Ff4BKgSdKyHyJaJ8j1SGBowf1Iv6fd717DlgAxf5KG4ukY6Xra4NWGgpr1x78QTw+uEYB37fh2CLnqGHNb2MuYjpSlKjgBgMNsjmxF+fCbtrexUFKKJp9hczkZJkYPmAeBbRm8T/AS0LwjC7KwGLkVdQhe2GAbEkcQX3RGp5TgBwjvaZTTDvClUBtEg2ILjF8foauG4rTM8NP+Ltw4HXPLbDfs2KIYldNk31ACxBcQ+ub/QVAI22jlHaQmmy7If07D3cMWAh1WKLtX+pLVz81LHgluh1DqMgT93zg+ligbAEtASssa7lHeX1cT5MVlAhe1Y4YtC20wJeK+h2085UBji6q4Rq/tWgVthTvMVhxZ4AkLfvbt9mJDNdYaaMMmwipB4tcCzKpBrt+Dxl8rrFsii70egaMDNJYadl1noOrS/1X3RlkgQGEqud9hi17FhOt99x1CwhUKUrjO4i0IQatNowflOYIsAiB0bXrVEcbtUX9p9KAz6Cp98mGjoZSixHLd0Hz9stMezaVOD3/rAyg1VoplcDaapw61QPdGsLmfuCiMzRueBbdXt8u4MayG4lOQ6JIDZDZND07QXN0tDaAtu65ri1Knyc1mlp0AkDEws2wU/1vQNDBQ1WX6SKCpdp3Up3lVaL7PNHkUD7WnoVF6VIix1HHiu+QPsXkwo+8BCg0x4aFFEB6W+E5F+dfqa7QGKMUrLvVpYFtrUHlQjXqXBmuB9HE0c9WtXWPOKJlhq6TxaANgi6GOm8D4OGuk8WgsVg0+ifAAKDN9R9G9U6hAAAAAElFTkSuQmCC" alt="AJZA ALHASB">
+  </div>
+  <div id="brand">
+    <b>AJZA ALHASB</b>
+  </div>
+
+  <div class="shell">
+    <main class="panel">
+      <div class="pick" id="start-area">
+        <div class="count" id="count">
+          <button id="jailbreakBtn" type="button">start<br>بدء</button>
+        </div>
+        <p class="lede" id="status-lede">PS4 kernel exploit &middot; firmware 5.05 - 9.60</p>
+        <label class="opt">
+          <span id="instruction-text"></span>
+        </label>
+      </div>
+
+      <pre id="console"></pre>
+    </main>
+  </div>
+
+  <div class="contact-box">
+    <div class="store-ar">أجزاء الحاسب</div>
+    <div class="contact-number">0558028009</div>
+  </div>
+
+  <script>
+    window.entrypoint672_result = 0;
+    window.exploitsetup672_result = 0;
+    var config_target = 0x0000;
+
+    var outputConsole = document.getElementById("console");
+    window.log = function (msg, color) {
+      if (color === undefined) color = "#cccccc";
+      outputConsole.innerHTML += '<span style="color:' + color + '">' + msg + '</span><br>';
+      outputConsole.scrollTop = outputConsole.scrollHeight;
+    };
+
+    if (window.applicationCache) {
+      var appCache = window.applicationCache;
+      var statusLede = document.getElementById('status-lede');
+      var startBtn = document.getElementById('jailbreakBtn');
+      var insText = document.getElementById('instruction-text');
+
+      appCache.addEventListener('checking', function () {
+        statusLede.innerHTML = "PS4 kernel exploit &middot; firmware 5.05 - 9.60";
+      }, false);
+
+      appCache.addEventListener('downloading', function () {
+        statusLede.innerHTML = "Downloading offline cache...";
+        startBtn.disabled = true;
+        startBtn.innerHTML = "WAIT";
+        insText.innerHTML = "Caching files, please do not close browser.";
+      }, false);
+
+      appCache.addEventListener('progress', function (e) {
+        if (e.lengthComputable) {
+          var percent = Math.round((e.loaded / e.total) * 100);
+          statusLede.innerHTML = "Caching files: " + percent + "%";
+        }
+      }, false);
+
+      appCache.addEventListener('cached', function () {
+        statusLede.innerHTML = "Cache Installed successfully!";
+        startBtn.disabled = false;
+        startBtn.innerHTML = "start<br>بدء";
+        insText.innerHTML = "Turn off internet and restart browser to test.";
+      }, false);
+
+      appCache.addEventListener('updateready', function () {
+        if (appCache.status == appCache.UPDATEREADY) {
+          appCache.swapCache();
+          statusLede.innerHTML = "Cache updated! Reloading...";
+          setTimeout(function () { window.location.reload(); }, 2000);
+        }
+      }, false);
+
+      appCache.addEventListener('noupdate', function () {
+        statusLede.innerHTML = "PS4 kernel exploit &middot; firmware 5.05 - 9.60";
+      }, false);
+
+      appCache.addEventListener('error', function () {
+        if (navigator.onLine) {
+          statusLede.innerHTML = "Error caching files. Retrying...";
+        }
+      }, false);
+    }
+    window.getScriptES5 = function (source, callback) {
+      var gs = document.createElement('script');
+      gs.src = source;
+      gs.onload = callback;
+      gs.async = false;
+      document.body.appendChild(gs);
+    };
+
+    window.addEventListener('error', function (event) {
+      var reason = event.error;
+      var msg = 'Unhandled error\n';
+      if (reason) {
+        msg += reason + '\n';
+        if (reason.sourceURL) msg += reason.sourceURL;
+        if (reason.line) msg += ':' + reason.line;
+        if (reason.column) msg += ':' + reason.column;
+        if (reason.stack) msg += '\n' + reason.stack;
+      } else {
+        msg += 'No error object';
+      }
+      alert(msg);
+      return true;
+    });
+
+    window.addEventListener('load', function () {
+      var ua = navigator.userAgent;
+      var isPS4 = ua.indexOf("PlayStation 4") !== -1;
+      var is67x = ((ua.indexOf(" 6.70") !== -1) || (ua.indexOf(" 6.71") !== -1) || (ua.indexOf(" 6.72") !== -1));
+      if (isPS4 && is67x && (window.applicationCache.status !== 0)) {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '672entrypoint.js', false);
+        xhr.send('');
+        if (xhr.status === 200) eval.call(top.window, xhr.responseText);
+      }
+    });
+
+    window.checkPlatformIsSupported = function () {
+      var userAgent = navigator.userAgent;
+      var psRegex = /PlayStation (4|5)[ \/]([0-9]{1,2}\.[0-9]{2})/;
+      var match = userAgent.match(psRegex);
+      if (!match) return false;
+
+      var device = match[1];
+      var fwVersion = match[2];
+      config_target = parseInt(fwVersion.replace('.', ''), 16);
+
+      window.log("Detected FW: PS" + device + " v" + fwVersion + ", PS4JB Version: v1.03b\n");
+
+      var supportedFW = {
+        "4": ["5.05", "6.70", "6.71", "6.72", "7.00", "7.01", "7.02", "7.50", "7.51", "7.55", "8.00", "8.01", "8.03", "8.50", "8.52", "9.00", "9.03", "9.04", "9.50", "9.51", "9.60"],
+        "5": ["0.00"]
+      };
+
+      if (!supportedFW[device]) return false;
+      return supportedFW[device].indexOf(fwVersion) !== -1;
+    };
+
+    document.getElementById("jailbreakBtn").addEventListener("click", function () {
+      document.getElementById("jailbreakBtn").disabled = true;
+
+      document.getElementById("start-area").style.display = "none";
+      outputConsole.style.display = "block";
+      outputConsole.textContent = "";
+
+      try {
+        if (!window.checkPlatformIsSupported()) {
+          window.log("Unsupported platform detected! Designed for PS4 5.05, [6.72 - 9.60]", "red");
+        } else {
+          if (config_target === 0x505) {
+            window.log("Starting 5.05 Exploit...");
+            window.getScriptES5('505exploit.js', function () {
+              setTimeout(exploit505, 1000);
+            });
+          } else {
+            window.getScriptES5('main.js', function () {
+              setTimeout(doJailBreak, 500);
+            });
+          }
+        }
+      } catch (error) {
+        window.log("An error occured during exploit: " + error, "red");
+      }
+    });
+  </script>
+</body>
+</html>
